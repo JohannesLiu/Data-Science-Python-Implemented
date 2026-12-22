@@ -1,0 +1,12 @@
+# 书中代码的运行环境。升级版本后先运行 python scripts/check_book.py --update，
+# 再逐条核对输出的变化。
+numpy==2.3.5
+scipy==1.16.3
+sympy==1.14.0
+pandas==2.3.3
+matplotlib==3.10.6
+PyWavelets==1.9.0
+numexpr==2.14.1
+openpyxl==3.1.5
+lxml==6.0.2
+pytest==8.4.2
