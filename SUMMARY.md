@@ -70,7 +70,7 @@
 * [第十章：信号处理基础](Chapter10/10.0-Foundation_Signal_Processing.md)
     * [10.1 PyWavelets初步](Chapter10/10.1-Foundation_PyWavelets.md)
     * [10.2 小波分析原理](Chapter10/10.2-Theory_Wavelets.md)
-    * [10.3 小波变换](Chapter10/10.3-Wavelets.md)
+    * [10.3 小波对象](Chapter10/10.3-Wavelets.md)
     * [10.4 信号拓展模式](Chapter10/10.4-Signal_Mode.md)
     * [10.5 离散小波变换与逆变换](Chapter10/10.5-Discrete_Reverse_Transform.md)
     * [10.6 多级DWT,IDWT和SWT](Chapter10/10.6-DWT_IDWT_SWT.md)
