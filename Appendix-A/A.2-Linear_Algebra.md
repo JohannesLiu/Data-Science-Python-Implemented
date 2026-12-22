@@ -278,7 +278,7 @@ print(np.isclose(np.trace(A @ B), np.trace(B @ A)))
 True
 ```
 
-矩阵 `M` 的第二行是第一行的 2 倍，所以秩是 2。
+矩阵 `M` 的第二行是第一行的 2 倍，而第三行与第一行线性无关，所以秩是 2。
 
 ## A.2.5 线性方程组与最小二乘
 
@@ -333,7 +333,7 @@ $$
 \mathbf{A}\mathbf{x}=\lambda\mathbf{x}
 $$
 
-就称 $$\lambda$$ 是 $$\mathbf{A}$$ 的**特征值**，$$\mathbf{x}$$ 是对应于 $$\lambda$$ 的**特征向量**。特征值是特征方程 $$\det(\mathbf{A}-\lambda\mathbf{E})=0$$ 的根。所有特征值之和等于 $$\mathrm{tr}(\mathbf{A})$$，所有特征值之积等于 $$\det\mathbf{A}$$。
+就称 $$\lambda$$ 是 $$\mathbf{A}$$ 的**特征值**，$$\mathbf{x}$$ 是对应于 $$\lambda$$ 的**特征向量**。特征值是特征方程 $$\det(\mathbf{A}-\lambda\mathbf{E})=0$$ 的根。$$n$$ 阶方阵有 $$n$$ 个特征值（重根按重数计算），它们的和等于 $$\mathrm{tr}(\mathbf{A})$$，积等于 $$\det\mathbf{A}$$。
 
 如果 $$\mathbf{A}$$ 有 $$n$$ 个线性无关的特征向量，以它们为列组成矩阵 $$\mathbf{P}$$，则 $$\mathbf{A}$$ 可以**对角化**：
 
@@ -373,9 +373,9 @@ $$
 \mathbf{A}=\mathbf{U}\mathbf{\Sigma}\mathbf{V}^{\mathrm T}
 $$
 
-其中 $$\mathbf{U}$$ 是 $$m$$ 阶正交矩阵，$$\mathbf{V}$$ 是 $$n$$ 阶正交矩阵，$$\mathbf{\Sigma}$$ 是 $$m\times n$$ 矩阵，只有主对角线上的元素可以不为 0，它们非负，从大到小排列，称为**奇异值**。非零奇异值的个数等于 $$\mathbf{A}$$ 的秩，奇异值的平方是 $$\mathbf{A}^{\mathrm T}\mathbf{A}$$ 的特征值。
+其中 $$\mathbf{U}$$ 是 $$m$$ 阶正交矩阵，$$\mathbf{V}$$ 是 $$n$$ 阶正交矩阵，$$\mathbf{\Sigma}$$ 是 $$m\times n$$ 矩阵，只有主对角线上的元素可以不为 0，它们非负，从大到小排列，称为**奇异值**。非零奇异值的个数等于 $$\mathbf{A}$$ 的秩，非零奇异值的平方就是 $$\mathbf{A}^{\mathrm T}\mathbf{A}$$ 的非零特征值。
 
-只保留最大的 $$k$$ 个奇异值，得到的矩阵是所有秩不超过 $$k$$ 的矩阵中与 $$\mathbf{A}$$ 最接近的一个。主成分分析、图像压缩和推荐系统都用到了这个性质。
+只保留最大的 $$k$$ 个奇异值，得到的矩阵是所有秩不超过 $$k$$ 的矩阵中与 $$\mathbf{A}$$ 最接近的（用差的弗罗贝尼乌斯范数，即各元素平方和的平方根来衡量）。主成分分析、图像压缩和推荐系统都用到了这个性质。
 
 ```python
 W = np.array([[3., 0.], [4., 5.], [0., 0.]])
@@ -391,7 +391,7 @@ True
 [ 5. 45.]
 ```
 
-`full_matrices=False` 去掉了与零奇异值对应的多余部分，`Vt` 是 $$\mathbf{V}^{\mathrm T}$$。奇异值的平方 45 和 5 正是 $$\mathbf{W}^{\mathrm T}\mathbf{W}$$ 的特征值，只是排列顺序相反。
+`W` 是 3 行 2 列的矩阵，`full_matrices=False` 使 `U` 只保留前 2 列，去掉重构时用不到的部分，`Vt` 是 $$\mathbf{V}^{\mathrm T}$$。奇异值的平方 45 和 5 正是 $$\mathbf{W}^{\mathrm T}\mathbf{W}$$ 的特征值，只是排列顺序相反。
 
 ## A.2.7 矩阵求导
 

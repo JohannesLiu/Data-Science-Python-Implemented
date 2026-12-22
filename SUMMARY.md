@@ -41,7 +41,7 @@
     * [习题](Chapter4/4.7-Practice.md)
 * [第五章：函数](Chapter5/5.0-Function.md)
     * [5.1 什么是函数？](Chapter5/5.1-What_is_function.md)
-    * [5.2 函数声明](Chapter5/5.2-Function_Declare.md)
+    * [5.2 定义函数](Chapter5/5.2-Function_Declare.md)
     * [5.3 命名空间](Chapter5/5.3-Name_Space.md)
     * [5.4 函数返回](Chapter5/5.4-Return.md)
     * [5.5 代码复用](Chapter5/5.5-Multiplex.md)
