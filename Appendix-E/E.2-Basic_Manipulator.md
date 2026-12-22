@@ -14,7 +14,7 @@ Docker 有三个基本概念：镜像、容器和仓库。
 
 图 E.2 镜像仓库服务、仓库与镜像标签
 
-镜像的完整名称由仓库名和标签组成，中间用冒号隔开，例如 `python:3.12-slim`。省略标签时，默认使用 `latest`。`latest` 只是一个普通的名字，它指向的内容会随时间变化，所以需要重现结果时，应当写明具体的版本。
+镜像的完整名称由仓库名和标签组成，中间用冒号隔开，例如 `python:3.12-slim`。省略标签时，默认使用 `latest`。`latest` 只是一个普通的名字，它指向的内容会随时间变化，所以需要重现结果时，应当写明具体的版本。标签以后仍可能指向更新过的镜像，要求完全相同时，应当写镜像的摘要，形式为 `python@sha256:…`，摘要可以用 `docker images --digests` 查看。
 
 图 E.3 概括了镜像、容器和仓库之间的关系，箭头上的文字是相应的 `docker` 子命令。
 
@@ -69,7 +69,7 @@ docker load -i python-3.12.tar
 
 ### 上传镜像
 
-在 Docker Hub 注册之后，就可以上传自己制作的镜像。镜像的名称必须以用户名开头，所以通常要先用 `docker tag` 另取一个名称：
+在 Docker Hub 注册之后，就可以上传自己制作的镜像。镜像的名称必须以您有权上传的用户名或组织名开头，所以通常要先用 `docker tag` 另取一个名称：
 
 ```bash
 docker login
@@ -200,7 +200,7 @@ cat snapshot.tar | docker import - myapp:snapshot
 docker run -it --rm -p 127.0.0.1:8888:8888 -v "${PWD}":/home/jovyan/work quay.io/jupyter/scipy-notebook:2026-07-28
 ```
 
-启动后，终端会显示一个带有 `token` 的网址，用浏览器打开即可。当前目录对应 JupyterLab 中的 `work` 目录，保存在其中的笔记本，在容器删除后仍然留在主机上，保存在其他位置的则会丢失。这里的标签是镜像发布的日期，写明它，以后就能得到同样的环境。
+启动后，终端会显示一个带有 `token` 的网址，用浏览器打开即可。当前目录对应 JupyterLab 中的 `work` 目录，保存在其中的笔记本，在容器删除后仍然留在主机上，保存在其他位置的则会丢失。这里的标签是镜像发布的日期，写明它，以后就能得到基本相同的环境。
 
 端口前面的 `127.0.0.1` 表示只允许本机访问。如果只写 `-p 8888:8888`，同一网络中的其他机器也能连接到这个端口。
 
@@ -216,7 +216,7 @@ docker run --rm -v mydata:/data python:3.12-slim python -c "print(open('/data/a.
 
 ## E.2.5 用 Dockerfile 构建镜像
 
-Dockerfile 是一个文本文件，逐行写明怎样制作镜像。它可以与代码一起放进版本库，别人用它就能得到同样的环境。
+Dockerfile 是一个文本文件，逐行写明怎样制作镜像。它可以与代码一起放进版本库，别人用它就能得到基本相同的环境。依赖的版本要在 `requirements.txt` 中写明，否则以后构建时会装上更新的版本。
 
 假设项目目录中有分析脚本 `analysis.py`，以及列出依赖的 `requirements.txt`。在同一目录中新建名为 `Dockerfile` 的文件：
 
@@ -288,7 +288,7 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_PASSWORD: change-me
+      POSTGRES_PASSWORD: change-me    # 仅供演示，实际使用时换成随机的强密码
     volumes:
       - db-data:/var/lib/postgresql/data
 

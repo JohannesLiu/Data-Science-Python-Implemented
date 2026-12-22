@@ -93,7 +93,7 @@ for text in ['3 4 +', '3 4 + 5 *', '10 2 8 * + 3 -']:
 
 <!-- no-run: 需要安装 metakernel，并由 Jupyter 启动 -->
 ```python
-from metakernel import MetaKernel
+from metakernel import ExceptionWrapper, MetaKernel
 
 class RPNKernel(MetaKernel):
     implementation = 'RPN'
@@ -113,11 +113,13 @@ class RPNKernel(MetaKernel):
         try:
             return evaluate(code)
         except (ValueError, ZeroDivisionError) as error:
-            self.Error(str(error))
+            return ExceptionWrapper(type(error).__name__, str(error), [])
 
 if __name__ == '__main__':
     RPNKernel.run_as_main()
 ```
+
+表达式有错误时，返回 `ExceptionWrapper` 对象，Jupyter 就知道这个单元格执行失败，并显示错误信息。如果只用 `self.Error` 输出一行文字，Jupyter 仍会认为执行成功，“全部运行”也不会停下来。
 
 ### 第三步：编写描述文件并安装
 
@@ -131,7 +133,7 @@ if __name__ == '__main__':
 }
 ```
 
-然后注册这个内核：
+其中的 `python` 是启动 Jupyter 时能找到的第一个 Python。如果 MetaKernel 装在别的环境中，要把它换成那个环境中 Python 的完整路径。然后注册这个内核：
 
 ```bash
 jupyter kernelspec install ./rpn --user

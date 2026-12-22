@@ -43,7 +43,7 @@
 | | `git remote show <remote>` | 查看指定远程版本库的详细信息 |
 | | `git remote add <remote> <url>` | 添加远程版本库 |
 | | `git fetch <remote>` | 从远程版本库取得更新，不改动当前分支 |
-| | `git pull <remote> <branch>` | 取得更新，并合并到当前分支 |
+| | `git pull <remote> <branch>` | 取得更新，并整合到当前分支，默认为合并 |
 | | `git push <remote> <branch>` | 把本地分支推送到远程版本库 |
 | | `git push <remote> --delete <name>` | 删除远程分支或标签 |
 | | `git push <remote> <tagname>` | 推送指定的标签 |
@@ -58,7 +58,7 @@
 这三个命令都与撤销有关，作用的对象不同。
 
 - `git restore` 针对文件，恢复工作区或暂存区中的内容，不改变历史。
-- `git reset` 针对分支，把当前分支移到另一个提交。它会改写历史，只适合还没有推送的提交。
+- `git reset <commit>` 针对分支，把当前分支移到另一个提交。它会改写历史，只适合还没有推送的提交。后面写的是文件名时，`git reset <file>` 只把文件从暂存区中取出，不移动分支，作用与 `git restore --staged <file>` 相同。
 - `git revert` 不改动已有的历史，而是新增一个内容相反的提交。已经推送给别人的提交，应当用它来撤销。
 
 `git restore <file>` 和 `git reset --hard` 会丢弃没有提交的改动，**无法用 Git 找回**。执行之前，先用 `git status` 和 `git diff` 看清楚要丢弃的内容。拿不准时，用 `git stash` 代替。
@@ -74,7 +74,7 @@
 
 ### `fetch` 与 `pull`
 
-`git fetch` 只下载更新，不改动您的文件，可以随时执行。`git pull` 在下载之后，还会把更新合并到当前分支。想先看一看别人改了什么再合并，可以分成两步：
+`git fetch` 只下载更新，不改动您的文件，可以随时执行。`git pull` 在下载之后，还会把更新整合到当前分支。想先看一看别人改了什么再合并，可以分成两步：
 
 ```bash
 git fetch origin

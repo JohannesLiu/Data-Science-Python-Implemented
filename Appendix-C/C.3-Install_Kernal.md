@@ -14,7 +14,7 @@ conda activate py312
 python -m ipykernel install --user --name py312 --display-name "Python 3.12"
 ```
 
-使用 `venv` 建立的环境，做法相同（Windows 上激活环境的命令是 `myenv\Scripts\activate`）：
+使用 `venv` 建立的环境，做法相同（在 Windows 的命令提示符中，激活环境的命令是 `myenv\Scripts\activate`；在 PowerShell 中是 `.\myenv\Scripts\Activate.ps1`）：
 
 ```bash
 python -m venv myenv
@@ -82,7 +82,7 @@ python -m pip install jupyter-matlab-proxy
 install-matlab-kernelspec
 ```
 
-在 Linux 上，还需要安装虚拟显示程序 Xvfb，例如在 Ubuntu 上执行 `sudo apt install xvfb`。
+在 Linux 上，建议再安装虚拟显示程序 Xvfb，绘图等图形功能需要它，例如在 Ubuntu 上执行 `sudo apt install xvfb`。
 
 这个软件包本身不包含 MATLAB。要执行代码，仍需另外安装 MATLAB 并取得许可。
 
