@@ -24,6 +24,11 @@
     "Appendix-E/E.0-Foundation_Docker.md"
   ],
   "not_in_summary": [
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "Chapter8/8.2-Introduce_to_SciPy.md",
+    "Chapter8/8.3-Basic_Manipulation.md",
+    "Chapter8/8.4-Integral.md",
+    "Chapter8/8.5-Linear_Algebra.md",
+    "OtherChampter/0.0-OtherChapter.md"
   ]
 }

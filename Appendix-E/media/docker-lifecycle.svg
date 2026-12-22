@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#33475b"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+
+  <rect x="440" y="30" width="430" height="410" rx="12" fill="#f4f8fc" stroke="#4a7fb5" stroke-width="2"/>
+  <text x="655" y="62" text-anchor="middle" font-weight="bold" fill="#1f4e79">容器</text>
+
+  <g stroke-width="2" text-anchor="middle">
+    <rect x="30" y="190" width="150" height="64" rx="8" fill="#e8f0f9" stroke="#4a7fb5"/>
+    <rect x="30" y="30" width="150" height="64" rx="8" fill="#ffffff" stroke="#7a8794"/>
+    <rect x="30" y="376" width="150" height="64" rx="8" fill="#ffffff" stroke="#7a8794"/>
+    <rect x="480" y="190" width="130" height="64" rx="32" fill="#dff1e1" stroke="#3b8f47"/>
+    <rect x="710" y="110" width="130" height="64" rx="32" fill="#fff4d6" stroke="#c08a1e"/>
+    <rect x="710" y="290" width="130" height="64" rx="32" fill="#fbe3e1" stroke="#b7483f"/>
+  </g>
+  <g text-anchor="middle" fill="#1b2733">
+    <text x="105" y="228" font-weight="bold">镜像</text>
+    <text x="105" y="68">镜像仓库服务</text>
+    <text x="105" y="414">tar 文件</text>
+    <text x="545" y="228">运行中</text>
+    <text x="775" y="148">已暂停</text>
+    <text x="775" y="328">已停止</text>
+  </g>
+
+  <g fill="none" stroke="#33475b" stroke-width="2" marker-end="url(#a)">
+    <path d="M85 96L85 187"/>
+    <path d="M125 188L125 97"/>
+    <path d="M85 256L85 373"/>
+    <path d="M125 374L125 257"/>
+    <path d="M182 210L477 210"/>
+    <path d="M478 236L183 236"/>
+    <path d="M590 190L707 134"/>
+    <path d="M714 158L610 208"/>
+    <path d="M602 246L710 302"/>
+    <path d="M707 326L575 257"/>
+  </g>
+  <g font-size="16" fill="#33475b" font-family="'DejaVu Sans Mono',Consolas,monospace">
+    <text x="76" y="147" text-anchor="end">pull</text>
+    <text x="134" y="147">push</text>
+    <text x="76" y="320" text-anchor="end">save</text>
+    <text x="134" y="320">load</text>
+    <text x="330" y="201" text-anchor="middle">run</text>
+    <text x="330" y="259" text-anchor="middle">commit</text>
+    <text x="640" y="146" text-anchor="end">pause</text>
+    <text x="676" y="200">unpause</text>
+    <text x="662" y="264">stop / kill</text>
+    <text x="640" y="318" text-anchor="end">start</text>
+  </g>
+</svg>

@@ -1,52 +1,55 @@
-# C.1 Jupyter内核概述
+# C.1 Jupyter 内核概述
 
+本书主要使用 JupyterLab 完成数据科学实践。您可能一直把 JupyterLab 当作一个可以夹杂 Markdown 文字的 Python 集成开发环境。实际上，Jupyter 能做的远比这要多：只要安装了相应的内核，它就能运行其他计算机语言的代码。
 
-本书主要使用Jupyter Lab完成数据科学实践。您可能一直将Jupyter
-Lab当作一个可以夹杂着Markdown语句的Python集成开发环境。但实际上，Juoyter能做的远远比想象中要多。只需要为Jupyter安装特定的核心，Jupyter就具备了处理其他计算机语言的能力。同理，我们之所以能够在Jupyter
-Lab里边写Python3的代码，也是因为我们从一开始就安装了Python3的Jupyter核心，您可能没有主动这样做，那是因为我们在安装Jupyter
-Lab时，程序自动执行了这些操作。
+我们之所以一开始就能在 JupyterLab 里写 Python 3 代码，是因为安装 JupyterLab 时，Python 内核 ipykernel 作为依赖一并装好了。
 
-表C.1 对常用的Jupyter核心进行了简单介绍。
+## C.1.1 界面、服务器与内核
 
-表C.1 常用的Jupyter核心
+Jupyter 由三部分组成。
 
-| **名称**                                                                                     | **Jupyter/Ipython版本**   | **语言版本**                                                                                                  | **第三方依赖**                                                                                 | **注释**                                                                     |
-|----------------------------------------------------------------------------------------------|---------------------------|---------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| [Coarray-Fortran](https://github.com/sourceryinstitute/jupyter-CAF-kernel)                   | Jupyter 4.0               | Fortran 2008/2015                                                                                             | GFortran \>= 7.1, OpenCoarrays, [MPICH](https://mpich.org/) \>= 3.2                            | [Docker镜像](https://hub.docker.com/r/sourceryinstitute/jupyter-caf-kernel/) |
-| [sas_kernel](https://github.com/sassoftware/sas_kernel)                                      | Jupyter 4.0               | python \>= 3.3                                                                                                | SAS 9.4 or higher                                                                              |                                                                              |
-| [IPyKernel](https://github.com/ipython/ipykernel)                                            | Jupyter 4.0               | python 2.7, \>= 3.3                                                                                           | pyzmq                                                                                          |                                                                              |
-| [IJulia](https://github.com/JuliaLang/IJulia.jl)                                             |                           | julia \>= 0.3                                                                                                 |                                                                                                |                                                                              |
-| [IRuby](https://github.com/SciRuby/iruby)                                                    |                           | ruby \>= 2.1                                                                                                  |                                                                                                |                                                                              |
-| [IJavascript](https://github.com/n-riesco/ijavascript)                                       |                           | nodejs \>= 0.10                                                                                               |                                                                                                |                                                                              |
-| [ICSharp](https://github.com/zabirauf/icsharp)                                               | Jupyter 4.0               | C\# 4.0+                                                                                                      | scriptcs                                                                                       |                                                                              |
-| [IRKernel](http://irkernel.github.io/)                                                       | IPython 3.0               | R 3.2                                                                                                         | rzmq                                                                                           |                                                                              |
-| [lgo](https://github.com/yunabe/lgo)                                                         | Jupyter \>= 4, JupyterLab | Go \>= 1.8                                                                                                    | ZeroMQ (4.x)                                                                                   | [Docker镜像](https://hub.docker.com/r/sourceryinstitute/jupyter-caf-kernel/) |
-| [IOctave](https://github.com/calysto/octave_kernel)                                          | Jupyter                   | Octave                                                                                                        |                                                                                                | MetaKernel                                                                   |
-| [MATLAB Kernel](https://github.com/calysto/matlab_kernel)                                    | Jupyter                   | Matlab                                                                                                        | pymatbridge                                                                                    | MetaKernel                                                                   |
-| [Bash](https://github.com/takluyver/bash_kernel)                                             | IPython \>= 3             | bash                                                                                                          |                                                                                                | Wrapper                                                                      |
-| [Z shell](https://github.com/danylo-dubinin/zsh-jupyter-kernel)                              | IPython \>= 3             | zsh \>= 5.3                                                                                                   |                                                                                                |                                                                              |
-| [Pharo Smalltalk](https://github.com/jmari/JupyterTalk)                                      | IPython \>= 3             | Mac Os X                                                                                                      |                                                                                                | Paro 64 bits native kernel, zeromq                                           |
-| [PowerShell](https://github.com/vors/jupyter-powershell)                                     | IPython \>= 3             | Windows                                                                                                       |                                                                                                | Wrapper, Based on Bash Kernel                                                |
-| [Redis Kernel](https://github.com/supercoderz/redis_kernel)                                  | IPython \>= 3             | redis                                                                                                         |                                                                                                | Wrapper                                                                      |
-| [jove](https://www.npmjs.com/package/jove)                                                   |                           | io.js                                                                                                         |                                                                                                |                                                                              |
-| [jp-babel](https://www.npmjs.com/package/jp-babel)                                           | Jupyter                   | Babel                                                                                                         |                                                                                                |                                                                              |
-| [ICalico](http://wiki.roboteducation.org/ICalico)                                            | IPython \>= 2             | *multiple*                                                                                                    |                                                                                                |                                                                              |
-| [IMathics](http://nbviewer.ipython.org/gist/sn6uv/8381447)                                   |                           | Mathics                                                                                                       |                                                                                                |                                                                              |
-| [IWolfram](https://github.com/mmatera/iwolfram)                                              |                           | Wolfram Mathematica                                                                                           | Wolfram Mathematica(R), Metakernel                                                             | MetaKernel                                                                   |
-| [ILua](https://github.com/guysv/ilua)                                                        |                           | Lua                                                                                                           |                                                                                                |                                                                              |
-| [Apache Toree (formerly Spark Kernel)](https://github.com/apache/incubator-toree)            | Jupyter                   | Scala, Python, R                                                                                              | Spark \>= 1.5                                                                                  |                                                                              |
-| [Jython](https://github.com/fiber-space/jupyter-kernel-jsr223)                               | Jupyter\>=4.0             | Jython\>=2.7.0                                                                                                | Java\>=7                                                                                       | Java based JSR223 compliant                                                  |
-| [C](https://github.com/brendan-rius/jupyter-c-kernel)                                        | Jupyter                   | C                                                                                                             | gcc                                                                                            |                                                                              |
-| [IArm](https://github.com/DeepHorizons/iarm)                                                 | Jupyter 4                 | ARMv6 THUMB                                                                                                   |                                                                                                | 基于 ARM Cortex M0+ CPU                                                      |
-| [SoS](https://github.com/vatlab/SOS)                                                         | Jupyter 4                 | Python \>=3.4                                                                                                 | Support kernels for bash, python2/3, matlab/octabe, javascript, julia, R, Stata, SAS, and more | 工作流系统，多内核支持                                                       |
-| [jupyter-nodejs](https://github.com/notablemind/jupyter-nodejs)                              | Jupyter, iPython 3.x      | NodeJS, Babel, Clojurescript                                                                                  |                                                                                                |                                                                              |
-| [imatlab](https://github.com/imatlab/imatlab)                                                | ipykernel \>= 4.1         | MATLAB \>= 2016b                                                                                              |                                                                                                |                                                                              |
-| [jupyter-kotlin](https://github.com/ligee/kotlin-jupyter)                                    | Jupyter                   | Kotlin 1.1-M04 EAP                                                                                            | Java \>= 8                                                                                     |                                                                              |
-| [SciJava Jupyter Kernel](https://github.com/hadim/scijava-jupyter-kernel)                    | Jupyter 4.3.0             | Java + 9 scripting languages                                                                                  | Java                                                                                           |                                                                              |
-| [IJava](https://github.com/SpencerPark/IJava)                                                | Jupyter                   | Java 9                                                                                                        | Java **JDK** \>= 9                                                                             | 基于新的JShell工具                                                           |
-| [Teradata SQL kernel and extensions](https://teradata.github.io/jupyterextensions/)          | JupyterLab \>= 0.34       | SQL                                                                                                           | ZeroMQ                                                                                         |                                                                              |
-| [iMongo](https://github.com/gusutabopb/imongo)                                               |                           | MongoDB                                                                                                       |                                                                                                |                                                                              |
-| [A Jupyter kernel for Vim script](https://github.com/mattn/vim_kernel)                       | Jupyter                   | [Vim script](https://github.com/vim/vim/)                                                                     |                                                                                                |                                                                              |
-| [Wolfram Language for Jupyter](https://github.com/WolframResearch/WolframLanguageForJupyter) |                           | Wolfram Engine, i.e., a Wolfram Desktop or Mathematica installation; wolframscriptis optional but recommended |                                                                                                | 一个用于Wolfram语言(Mathematica)的内核。                                     |
+- **前端**：浏览器里的 JupyterLab 或 Notebook 页面，负责编辑和显示。VS Code 等编辑器也可以充当前端。
+- **服务器**：在终端里执行 `jupyter lab` 后启动的程序，负责读写 `.ipynb` 文件，并启动和管理内核。
+- **内核**：一个独立的进程，负责执行代码并返回结果。
 
-我们将在本附录对Jupyter内核的相关操作以及主流的Jupyter核心安装方法进行讲解。
+前端把单元格中的代码发给内核，内核执行后把输出送回来。双方按照公开的 Jupyter 消息协议通信，底层使用 ZeroMQ。任何程序只要实现了这个协议，就可以成为 Jupyter 的内核，与它用什么语言编写无关。
+
+由此可以解释使用中常见的几个现象。
+
+- 每个笔记本默认对应一个内核进程，不同笔记本中的变量互不影响。
+- 变量保存在内核进程里，而不在 `.ipynb` 文件里。文件里只有代码、文字和上一次的输出，所以重新打开笔记本后，要重新运行单元格才能使用其中的变量。
+- 关掉浏览器页面，内核并不会停止；重启内核，所有变量都会丢失。
+- 单元格左侧的编号由内核给出，表示执行的先后顺序，与单元格在页面上的位置无关。
+
+## C.1.2 常用的内核
+
+表 C.1 列出了一些常用的内核。除特别说明外，使用某种语言的内核之前，要先在机器上装好这种语言本身。
+
+表 C.1 常用的 Jupyter 内核
+
+| 语言 | 内核 | 说明 |
+|---|---|---|
+| Python | [ipykernel](https://github.com/ipython/ipykernel) | 默认内核，随 JupyterLab 安装 |
+| Python | [xeus-python](https://github.com/jupyter-xeus/xeus-python) | 用 C++ 实现协议部分的 Python 内核 |
+| R | [IRkernel](https://github.com/IRkernel/IRkernel) | 在 R 中安装并注册 |
+| Julia | [IJulia](https://github.com/JuliaLang/IJulia.jl) | 在 Julia 的包管理器中安装 |
+| Octave | [octave_kernel](https://github.com/Calysto/octave_kernel) | 基于 MetaKernel，见 C.4 |
+| MATLAB | [jupyter-matlab-proxy](https://github.com/mathworks/jupyter-matlab-proxy) | MathWorks 官方提供，见 C.3.3 |
+| Wolfram 语言 | [WolframLanguageForJupyter](https://github.com/WolframResearch/WolframLanguageForJupyter) | Wolfram 官方提供，见 C.3.2 |
+| SAS | [sas_kernel](https://github.com/sassoftware/sas_kernel) | 需要 SAS 9.4 或更高版本 |
+| Bash | [bash_kernel](https://github.com/takluyver/bash_kernel) | 在笔记本中运行 Shell 命令 |
+| C++ | [xeus-cling](https://github.com/jupyter-xeus/xeus-cling) | 基于 C++ 解释器 cling |
+| Rust | [evcxr](https://github.com/evcxr/evcxr) | 同时提供命令行交互环境 |
+| Go | [GoNB](https://github.com/janpfeifer/gonb) | 编译后执行单元格 |
+| Java | [IJava](https://github.com/SpencerPark/IJava) | 基于 JShell，要求 Java 9 以上的 JDK |
+| Kotlin | [kotlin-jupyter](https://github.com/Kotlin/kotlin-jupyter) | Kotlin 官方提供 |
+| Scala | [Almond](https://github.com/almond-sh/almond) | 用于 Scala |
+| Scala、Spark | [Apache Toree](https://github.com/apache/incubator-toree) | 用于连接 Spark |
+| Ruby | [IRuby](https://github.com/SciRuby/iruby) | 以 gem 的形式安装 |
+| JavaScript | [IJavascript](https://github.com/n-riesco/ijavascript) | 基于 Node.js |
+| SQL | [xeus-sql](https://github.com/jupyter-xeus/xeus-sql) | 直接在单元格中写 SQL |
+| 多种语言 | [SoS](https://github.com/vatlab/sos) | 在一个笔记本中混用多个内核 |
+
+内核由各自的社区维护，更新的快慢相差很大。选用之前，请先到项目主页看一看它最近的发布时间，以及它支持的语言版本。Jupyter 社区在[内核列表](https://github.com/jupyter/jupyter/wiki/Jupyter-kernels)中登记了更多的内核，其中有一部分已经停止维护。
+
+如果只是偶尔用到另一种语言，不一定要换内核。Python 内核提供了一些单元格魔法命令，例如 `%%bash` 用 Bash 执行整个单元格，`%%html` 直接显示一段 HTML。
