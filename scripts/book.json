@@ -1,0 +1,34 @@
+{
+  "summary": "SUMMARY.md",
+  "min_han": 120,
+  "min_han_index": 30,
+  "index_pages": [
+    "Chapter1/1.0-Prelimary.md",
+    "Chapter2/2.0-Build_Environment.md",
+    "Chapter3/3.0-Basic_Data_Structure.md",
+    "Chapter4/4.0-Practice.md",
+    "Chapter5/5.0-Function.md",
+    "Chapter6/6.0-Object-Oriented.md",
+    "Chapter7/7.0-NumPy_Foundation.md",
+    "Chapter8/8.0-Scipy_Foundation.md",
+    "Chapter9/9.0-Foundation_SymPy.md",
+    "Chapter10/10.0-Foundation_Signal_Processing.md",
+    "Chapter11/11.0-Foundation_Matplotlib.md",
+    "Chapter12/12.0-Foundation_Mayavi.md",
+    "Chapter13/13.0-Foundation_Data_Analysis.md",
+    "OtherChapter/0.0-OtherChapter.md",
+    "Appendix-A/Appendix.0-Mathematics_Foundation.md",
+    "Appendix-B/B.0-Foundation_Markdown.md",
+    "Appendix-C/C.0-Foundation_Jupyter_Kernal.md",
+    "Appendix-D/D.0-Foundation_Git.md",
+    "Appendix-E/E.0-Foundation_Docker.md"
+  ],
+  "not_in_summary": [
+    "CONTRIBUTING.md",
+    "Chapter8/8.2-Introduce_to_SciPy.md",
+    "Chapter8/8.3-Basic_Manipulation.md",
+    "Chapter8/8.4-Integral.md",
+    "Chapter8/8.5-Linear_Algebra.md",
+    "OtherChampter/0.0-OtherChapter.md"
+  ]
+}

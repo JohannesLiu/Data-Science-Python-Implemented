@@ -24,7 +24,8 @@
         "github-buttons",
         "sharing-plus",
         "anchor-navigation-ex",
-        "favicon"
+        "favicon",
+        "katex"
     ],
     "pluginsConfig": {
         "github": {
@@ -33,7 +34,7 @@
         "github-buttons": {
             "buttons": [{
                 "user": "JohannesLiu",
-                "repo": "Knowledge-Extraction-Concept-and-Technology",
+                "repo": "Data-Science-Python-Implemented",
                 "type": "star",
                 "size": "small",
                 "count": true
@@ -67,12 +68,12 @@
             "showLevel": false
         },
         "favicon":{
-            "shortcut": "./source/images/favicon.jpg",
-            "bookmark": "./source/images/favicon.jpg",
-            "appleTouch": "./source/images/apple-touch-icon.jpg",
+            "shortcut": "./source/images/favicon.png",
+            "bookmark": "./source/images/favicon.png",
+            "appleTouch": "./source/images/apple-touch-icon.png",
             "appleTouchMore": {
-                "120x120": "./source/images/apple-touch-icon.jpg",
-                "180x180": "./source/images/apple-touch-icon.jpg"
+                "120x120": "./source/images/apple-touch-icon.png",
+                "180x180": "./source/images/apple-touch-icon.png"
             }
         }
     }
